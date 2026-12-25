@@ -303,6 +303,11 @@ use `allowed_hosts=["*"]` or omit the middleware.
 
 If an incoming request does not validate correctly then a 400 response will be sent.
 
+Use this middleware whenever you build absolute URLs with `request.url_for()`, and list your
+domains in `allowed_hosts`. Those URLs use the `Host` header, which the client controls, and
+the default `allowed_hosts` accepts every host. See
+[Absolute URLs behind a proxy](routing.md#absolute-urls-behind-a-proxy).
+
 ## RequestBodyLimitMiddleware
 
 Limits the total size of incoming HTTP request bodies. The limit applies to the
@@ -915,7 +920,7 @@ If you do want to apply the middleware logic to error responses only on some rou
 * Add a `try/except` block to your middleware and return an error response from there
 * Split up marking and processing into two middlewares, one that gets put on `Mount` which marks the response as needing processing (for example by setting `scope["log-response"] = True`) and another applied to the `Starlette` application that does the heavy lifting.
 
-The `Route`/`WebSocket` class also accepts a `middleware` argument, which allows you to apply middleware to a single route:
+The `Route` and `WebSocketRoute` classes also accept a `middleware` argument, which allows you to apply middleware to a single route:
 
 ```python
 from starlette.applications import Starlette
