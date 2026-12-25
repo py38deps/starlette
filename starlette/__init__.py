@@ -1,1 +1,1 @@
-from starlette._version import __version__ as __version__
+__version__ = "1.11.2"

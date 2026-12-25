@@ -60,7 +60,6 @@ jobs:
       - name: Run linting checks
         if: ${{ matrix.python-version != '3.8' && matrix.python-version != '3.9' }}
         run: |
-          ./scripts/sync-version
           ruff format --check --diff starlette tests benchmarks
           mypy starlette tests benchmarks
           ruff check starlette tests benchmarks
